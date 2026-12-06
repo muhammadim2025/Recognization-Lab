@@ -17,6 +17,12 @@ only the headless OpenCV distribution is installed. Start the app with:
 uv run python -m api.index
 ```
 
+After `uv sync`, verify the Vercel-style scikit-image vendor import with:
+
+```powershell
+uv run python -m unittest discover -s tests
+```
+
 Open `http://127.0.0.1:5000/`. Camera access works on localhost; deployed camera
 access requires a secure HTTPS origin.
 

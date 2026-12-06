@@ -3,7 +3,11 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 300,
-      "includeFiles": ".vercel-runtime/**",
+      "includeFiles": [
+        ".vercel-runtime/**",
+        "_vendor/skimage/__init__.pyi",
+        "_vendor/skimage/**/*.pyi"
+      ],
       "excludeFiles": "{test_images/**,work/**,**/__pycache__/**,**/*.pyc}"
     }
   }

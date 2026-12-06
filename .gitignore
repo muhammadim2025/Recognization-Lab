@@ -9,6 +9,7 @@ __pycache__/
 *.py[cod]
 .insightface/
 .vercel-runtime/
+/_vendor/
 .vercel-model-staging-*/
 .env
 .env.*
