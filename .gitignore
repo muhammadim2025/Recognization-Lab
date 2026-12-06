@@ -1,0 +1,14 @@
+# Keep trained face-recognition artifacts and participant test images private.
+/models/*.pkl
+/test_images/
+
+# Local Python environments and runtime model cache.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.insightface/
+.vercel-runtime/
+.vercel-model-staging-*/
+.env
+.env.*

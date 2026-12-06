@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102c25">
+    <meta name="description" content="A consent-first academic face-recognition model demonstration.">
+    <title>FaceLab | Academic research demo</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="site-sidebar" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="FaceLab overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 4.5c-6.35 0-10.5 4.2-10.5 10.25v2.1c0 6.08 4.2 10.65 10.5 10.65s10.5-4.57 10.5-10.65v-2.1C26.5 8.7 22.35 4.5 16 4.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M11.25 14.1h.02m9.46 0h.02M12 20.2c1.05 1.2 2.38 1.8 4 1.8s2.95-.6 4-1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M8.2 8.2 5.5 5.5M23.8 8.2l2.7-2.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-copy"><strong>FaceLab</strong><small>Research interface</small></span>
+        </a>
+
+        <div class="sidebar-section-label">WORKSPACE</div>
+        <nav class="side-nav">
+          <button class="nav-item is-active" type="button" data-screen-target="overview" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </button>
+          <button class="nav-item" type="button" data-screen-target="recognition">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.8A1.8 1.8 0 0 1 5.8 4H8m8 0h2.2A1.8 1.8 0 0 1 20 5.8V8m0 8v2.2a1.8 1.8 0 0 1-1.8 1.8H16m-8 0H5.8A1.8 1.8 0 0 1 4 18.2V16"/><circle cx="12" cy="10" r="3"/><path d="M7.8 18a4.2 4.2 0 0 1 8.4 0"/></svg>
+            <span>Recognition workspace</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5.2c0 4.5-2.9 8.1-7 9.8-4.1-1.7-7-5.3-7-9.8V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <div><strong>Consent comes first</strong><p>Camera access starts only when you choose it.</p></div>
+        </div>
+        <div class="sidebar-footer"><span class="status-dot"></span> Academic prototype</div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="breadcrumb"><span>FaceLab</span><span class="breadcrumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-meta"><span class="topbar-indicator"></span><span>Local research demo</span></div>
+        </header>
+
+        <section class="screen overview-screen" id="overview-screen" aria-labelledby="overview-title">
+          <div class="welcome-row">
+            <div><p class="eyebrow">FACE RECOGNITION · ACADEMIC PROJECT</p><h1 id="overview-title">A careful look at<br><span>model predictions.</span></h1><p class="welcome-copy">Explore a face-embedding model in a consent-first workspace. Each capture happens only when the participant chooses to continue.</p>
+              <button class="button button-primary button-large" type="button" data-screen-target="recognition">Open recognition workspace <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+              <div class="hero-core">
+                <svg viewBox="0 0 120 120" fill="none"><path d="M60 13c-23.2 0-38 15.4-38 37.6v7.8c0 22.3 14.8 39.6 38 39.6s38-17.3 38-39.6v-7.8C98 28.4 83.2 13 60 13Z" stroke="currentColor" stroke-width="2.4"/><path d="M44 52h.1m31.8 0h.1M46.5 73c3.7 4.2 8.2 6.3 13.5 6.3s9.8-2.1 13.5-6.3" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/><path d="M28 30 19 21m73 9 9-9M25 88l-8 8m78-8 8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="visual-chip chip-top"><span class="chip-pulse"></span> Consent-led</div>
+              <div class="visual-chip chip-bottom"><strong>512</strong><span>feature vector</span></div>
+              <span class="visual-spark spark-one"></span><span class="visual-spark spark-two"></span><span class="visual-spark spark-three"></span>
+            </div>
+          </div>
+
+          <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Study workspace</h2></div><span class="section-caption">Private processing · One capture at a time</span></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-icon icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.8A1.8 1.8 0 0 1 5.8 4H8m8 0h2.2A1.8 1.8 0 0 1 20 5.8V8m0 8v2.2a1.8 1.8 0 0 1-1.8 1.8H16m-8 0H5.8A1.8 1.8 0 0 1 4 18.2V16"/><circle cx="12" cy="10" r="3"/><path d="M7.8 18a4.2 4.2 0 0 1 8.4 0"/></svg></div><p class="metric-label">Model classes</p><div class="metric-value">17 <span>trained labels</span></div><p class="metric-foot">Shown only as participant IDs</p></article>
+            <article class="metric-card"><div class="metric-icon icon-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><circle cx="18" cy="17" r="3"/></svg></div><p class="metric-label">Embedding size</p><div class="metric-value">512 <span>features</span></div><p class="metric-foot">InsightFace buffalo_l output</p></article>
+            <article class="metric-card"><div class="metric-icon icon-amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><circle cx="12" cy="12" r="5"/></svg></div><p class="metric-label">Image handling</p><div class="metric-value">In-memory</div><p class="metric-foot">No capture or embedding files saved</p></article>
+          </div>
+
+          <div class="lower-grid">
+            <article class="panel protocol-panel"><div class="panel-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2>Three deliberate steps</h2></div><span class="panel-mark">01 — 03</span></div>
+              <div class="protocol-list">
+                <div class="protocol-step"><span class="step-number">01</span><div><strong>Give consent</strong><p>The participant reads the notice and chooses to begin.</p></div><span class="step-check">✓</span></div>
+                <div class="protocol-step"><span class="step-number">02</span><div><strong>Capture on request</strong><p>Nothing is sent until Capture Face is pressed.</p></div><span class="step-check">✓</span></div>
+                <div class="protocol-step"><span class="step-number">03</span><div><strong>Review a prediction</strong><p>Results are model outputs, not identity verification.</p></div><span class="step-check">✓</span></div>
+              </div>
+            </article>
+            <aside class="notice-card"><div class="notice-top"><span class="notice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5.2c0 4.5-2.9 8.1-7 9.8-4.1-1.7-7-5.3-7-9.8V6l7-3Z"/><path d="M12 8v4m0 4h.01"/></svg></span><span>IMPORTANT NOTE</span></div><h2>Research use only</h2><p>This prototype should be used only with explicit participant consent. Do not use its output for surveillance, attendance enforcement, or disciplinary decisions.</p><button type="button" class="text-button" data-screen-target="recognition">Review consent before starting <span aria-hidden="true">→</span></button></aside>
+          </div>
+          <footer class="page-footer"><span>FaceLab · Academic research prototype</span><span>Predictions are not verified identities</span></footer>
+        </section>
+
+        <section class="screen recognition-screen" id="recognition-screen" aria-labelledby="recognition-title" hidden>
+          <div class="recognition-heading"><div><button class="back-button" type="button" data-screen-target="overview"><span aria-hidden="true">←</span> Back to overview</button><p class="eyebrow">LIVE SESSION · CONSENT REQUIRED</p><h1 id="recognition-title">Recognition workspace</h1><p class="welcome-copy">Start the camera only after the person in front of it has read and accepted the consent notice.</p></div><div class="session-badge"><span class="session-badge-dot"></span><span id="session-label">Session not started</span></div></div>
+
+          <div class="recognition-layout">
+            <div class="recognition-main-column">
+              <article class="panel consent-panel">
+                <div class="consent-panel-heading"><span class="step-number">01</span><div><p class="eyebrow">BEFORE CAMERA ACCESS</p><h2>Participant consent</h2></div></div>
+                <p class="consent-explainer">This academic demo processes a single image after you choose Capture Face. The image and its embedding are sent to the recognition API for processing and are not saved by this project. You may stop at any time.</p>
+                <label class="consent-check-row" for="consent-check">
+                  <input id="consent-check" type="checkbox">
+                  <span class="custom-checkbox" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3 8 3.2 3.2L13 4.8"/></svg></span>
+                  <span class="consent-check-copy"><strong>I am the person in front of the camera.</strong><span>I have read this notice and freely consent to camera-based processing for this demonstration.</span></span>
+                </label>
+                <p class="consent-helper" id="consent-helper">Select this box before Start Camera becomes available.</p>
+              </article>
+
+              <article class="panel camera-panel">
+                <div class="panel-heading camera-heading"><div><p class="eyebrow">CAMERA PREVIEW</p><h2>Your choice, your capture</h2></div><span class="camera-state"><span id="camera-state-dot"></span><span id="camera-state-label">Camera off</span></span></div>
+                <div class="camera-frame" id="camera-frame">
+                  <video id="webcam-preview" autoplay playsinline muted aria-label="Webcam preview"></video>
+                  <div class="camera-placeholder" id="camera-placeholder">
+                    <div class="camera-placeholder-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="17" height="16" rx="3"/><path d="m21 13 7-4v14l-7-4"/></svg></div>
+                    <strong>Camera preview is off</strong><span>Give consent, then choose Start Camera.</span>
+                  </div>
+                  <span class="preview-corner corner-tl"></span><span class="preview-corner corner-tr"></span><span class="preview-corner corner-bl"></span><span class="preview-corner corner-br"></span>
+                </div>
+                <div class="camera-controls">
+                  <button class="button button-primary" id="start-camera" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.8A1.8 1.8 0 0 1 5.8 4H8m8 0h2.2A1.8 1.8 0 0 1 20 5.8V8m0 8v2.2a1.8 1.8 0 0 1-1.8 1.8H16m-8 0H5.8A1.8 1.8 0 0 1 4 18.2V16"/><circle cx="12" cy="12" r="3"/></svg> Start Camera</button>
+                  <button class="button button-secondary" id="stop-camera" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> Stop Camera</button>
+                  <button class="button button-capture" id="capture-face" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg> Capture Face</button>
+                </div>
+                <p class="capture-note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.45c0 3.85-2.5 6.95-6 8.4-3.5-1.45-6-4.55-6-8.4V5l6-2.5Z"/><path d="m7.5 9.8 1.7 1.7 3.5-3.5"/></svg> Preview frames stay in your browser. Only a manual capture is sent to the API.</p>
+              </article>
+            </div>
+
+            <aside class="recognition-side-column">
+              <article class="result-card" id="result-card" data-state="idle" aria-live="polite" aria-atomic="true">
+                <div class="result-card-top"><span class="result-icon" id="result-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><circle cx="12" cy="12" r="5"/></svg></span><span class="result-label" id="result-label">READY</span></div>
+                <div class="result-content"><h2 id="result-title">Ready when you are</h2><p id="result-message">After consent, start the camera and press Capture Face when you choose.</p></div>
+                <div class="prediction-output" id="prediction-output" hidden><span>MODEL PREDICTION</span><strong id="participant-id">Participant ID —</strong></div>
+                <div class="result-loading" id="result-loading" hidden><span class="spinner"></span><span>Processing this capture…</span></div>
+                <div class="result-footnote"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.45c0 3.85-2.5 6.95-6 8.4-3.5-1.45-6-4.55-6-8.4V5l6-2.5Z"/><path d="M10 7v3m0 3h.01"/></svg><span>Predictions are not verified identities. No confidence score is provided.</span></div>
+              </article>
+              <article class="panel session-panel"><p class="eyebrow">SESSION GUIDE</p><h2>Keep control</h2><ul class="guide-list"><li><span>1</span><p><strong>Start</strong> only after consent.</p></li><li><span>2</span><p><strong>Capture</strong> only when the participant chooses.</p></li><li><span>3</span><p><strong>Stop</strong> to release the camera.</p></li></ul><button class="text-button end-session-button" id="end-session" type="button">End session <span aria-hidden="true">→</span></button></article>
+              <p class="session-privacy"><span class="privacy-lock" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M7 8V6a3 3 0 0 1 6 0v2m-3 4v2"/></svg></span> Leaving this screen stops the camera and cancels any pending request.</p>
+            </aside>
+          </div>
+          <footer class="page-footer"><span>FaceLab · Academic research prototype</span><span>Use only with explicit participant consent</span></footer>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

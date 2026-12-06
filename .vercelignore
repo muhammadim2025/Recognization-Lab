@@ -1,0 +1,5 @@
+# Do not upload local test data, environments, or private local model copies.
+/test_images/**
+/work/**
+/models/*.pkl
+/.vercel-runtime/**
