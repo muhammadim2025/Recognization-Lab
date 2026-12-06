@@ -5,13 +5,13 @@ from __future__ import annotations
 import base64
 import binascii
 import re
-from dataclasses import dataclass
 from io import BytesIO
 
 import cv2
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 
+from api.errors import InputValidationError
 from api.model_loader import (
     EXPECTED_EMBEDDING_FEATURES,
     get_face_analyzer,
@@ -30,13 +30,6 @@ MIME_TO_PIL_FORMAT = {
     "image/png": "PNG",
     "image/webp": "WEBP",
 }
-
-
-@dataclass
-class InputValidationError(Exception):
-    code: str
-    message: str
-    status_code: int = 400
 
 
 def _decode_data_url(data_url: str) -> tuple[bytes, str]:

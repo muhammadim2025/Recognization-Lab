@@ -7,7 +7,7 @@ from pathlib import Path
 from flask import Flask, jsonify, request, send_from_directory
 from werkzeug.exceptions import HTTPException
 
-from api.recognition import InputValidationError, recognize_data_url
+from api.errors import InputValidationError
 
 # A 3 MiB image becomes roughly 4 MiB after base64 encoding. Leave room for
 # the JSON/data-URL wrapper while staying below Vercel's 4.5 MB body limit.
@@ -62,6 +62,8 @@ def recognize():
         return _error("image_required", "Provide a base64 image data URL in the 'image' field.", 400)
 
     try:
+        from api.recognition import recognize_data_url
+
         result = recognize_data_url(image_data_url)
         return jsonify(result), 200
     except InputValidationError as exc:

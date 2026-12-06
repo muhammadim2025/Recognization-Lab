@@ -8,11 +8,13 @@ request bodies.
 
 ### Run locally
 
-From this directory, create and activate a Python 3.12 environment, install
-`requirements.txt`, then run:
+From this directory, create a Python 3.12 environment, install `uv`, then run
+`uv sync` to install the dependencies from `pyproject.toml`. The uv
+configuration excludes InsightFace's desktop `opencv-python` dependency so
+only the headless OpenCV distribution is installed. Start the app with:
 
 ```powershell
-python -m api.index
+uv run python -m api.index
 ```
 
 Open `http://127.0.0.1:5000/`. Camera access works on localhost; deployed camera
