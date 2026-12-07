@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import base64
 import binascii
+import json
+import logging
+import os
 import re
+from functools import lru_cache
 from io import BytesIO
 
 import cv2
@@ -30,6 +34,29 @@ MIME_TO_PIL_FORMAT = {
     "image/png": "PNG",
     "image/webp": "WEBP",
 }
+
+
+@lru_cache(maxsize=2)
+def _approved_participant_names(raw_mapping: str) -> dict[str, str]:
+    if not raw_mapping:
+        return {}
+    try:
+        mapping = json.loads(raw_mapping)
+    except json.JSONDecodeError:
+        mapping = None
+
+    if not isinstance(mapping, dict) or any(
+        not isinstance(label, str)
+        or not label.strip()
+        or not isinstance(name, str)
+        or not name.strip()
+        for label, name in mapping.items()
+    ):
+        logging.getLogger(__name__).warning(
+            "APPROVED_PARTICIPANT_DISPLAY_NAMES is invalid; participant IDs will be shown."
+        )
+        return {}
+    return {label: name.strip() for label, name in mapping.items()}
 
 
 def _decode_data_url(data_url: str) -> tuple[bytes, str]:
@@ -126,18 +153,27 @@ def recognize_data_url(data_url: str) -> dict:
     if class_index < 0 or class_index >= len(label_encoder.classes_):
         raise RuntimeError("The classifier returned a class outside the label encoder.")
 
-    # Keep decoded labels server-side; the public response uses a class-based ID.
+    class_label = decoded_prediction[0]
+    if isinstance(class_label, np.generic):
+        class_label = class_label.item()
     del decoded_prediction
     participant_id = f"P-{int(class_index) + 1:03d}"
+    approved_names = _approved_participant_names(
+        os.environ.get("APPROVED_PARTICIPANT_DISPLAY_NAMES", "")
+    )
+    participant_name = (
+        approved_names.get(class_label) if isinstance(class_label, str) else None
+    )
 
+    prediction = {"participant_id": participant_id}
+    if participant_name:
+        prediction["participant_name"] = participant_name
     result = {
         "ok": True,
         "status": "prediction",
         "face_count": 1,
         "embedding_dimensions": int(embedding.size),
-        "prediction": {
-            "participant_id": participant_id,
-        },
+        "prediction": prediction,
         "notice": (
             "This is a model prediction, not a verified identity or confidence score. "
             "Compatibility with the original training preprocessing is not established."

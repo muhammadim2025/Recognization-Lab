@@ -46,11 +46,14 @@ files are stored outside `models/`.
 
 JPEG, PNG, and WebP images up to 3 MiB are accepted, with dimension limits. The
 base64 JSON request remains below Vercel's standard 4.5 MB Function body limit.
-A single detected face returns a participant ID and embedding dimension. No face
-or multiple faces returns a distinct status without an SVM prediction. The API
-does not return confidence scores or real-name labels. A participant ID is a
-pseudonymous class identifier, not a verified identity. Compatibility with the
-original training preprocessing has not been established.
+A single detected face returns a participant ID and embedding dimension. If the
+predicted label has been explicitly approved for name display, the response
+also includes its approved participant name; otherwise the participant ID
+remains the display fallback. No face or multiple faces returns a distinct
+status without an SVM prediction. The API does not return confidence scores.
+A participant ID is a pseudonymous class identifier, not a verified identity.
+Compatibility with the original training preprocessing has not been
+established.
 The saved SVC is a closed-set classifier and has no validated rejection rule,
 so it will produce a class prediction for a single detected face even when
 that label is wrong. No `Unknown` threshold has been invented.
@@ -94,6 +97,13 @@ build outputs assets under `.vercel-runtime/models` and
 settings; they are paths, not model contents or credentials. A private build
 marker also makes the Function fail closed if Vercel's system environment
 variables are not enabled.
+
+To display a participant name, set the private Vercel runtime environment
+variable `APPROVED_PARTICIPANT_DISPLAY_NAMES` to a JSON object mapping an exact
+label from `label_encoder.pkl` to the participant-approved display name. Add
+only labels for participants who explicitly approved name display. Keep this
+variable out of source control; an unset, invalid, or unmatched entry falls
+back to the participant ID without exposing other labels.
 
 The included model bundle is larger than Vercel's standard Python function
 bundle limit, so the project requires Vercel's Large Functions beta. New

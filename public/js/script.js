@@ -28,7 +28,7 @@
   const resultTitle = document.getElementById("result-title");
   const resultMessage = document.getElementById("result-message");
   const predictionOutput = document.getElementById("prediction-output");
-  const participantId = document.getElementById("participant-id");
+  const participantDisplay = document.getElementById("participant-display");
   const resultLoading = document.getElementById("result-loading");
   const breadcrumbCurrent = document.getElementById("breadcrumb-current");
 
@@ -39,12 +39,16 @@
   let requestController = null;
   let requestInProgress = false;
 
-  function setResult(state, label, title, message, id = "") {
+  function setResult(state, label, title, message, id = "", name = "") {
     resultCard.dataset.state = state;
     resultLabel.textContent = label;
     resultTitle.textContent = title;
     resultMessage.textContent = message;
-    participantId.textContent = id ? `Participant ID ${id}` : "Participant ID —";
+    participantDisplay.textContent = name
+      ? `Participant Name: ${name}`
+      : id
+        ? `Participant ID ${id}`
+        : "Participant ID —";
     predictionOutput.hidden = !id;
     resultLoading.hidden = state !== "loading";
   }
@@ -198,7 +202,18 @@
       if (typeof id !== "string" || !/^P-\d{3}$/.test(id)) {
         throw new Error("The API returned an invalid participant ID.");
       }
-      setResult("prediction", "FACE DETECTED", "Face detected", "Model prediction only — this is not a verified identity.", id);
+      const name =
+        typeof data?.prediction?.participant_name === "string"
+          ? data.prediction.participant_name.trim()
+          : "";
+      setResult(
+        "prediction",
+        "FACE DETECTED",
+        "Face detected",
+        "Model prediction only — this is not a verified identity.",
+        id,
+        name
+      );
       return;
     }
     throw new Error("The API returned an unexpected response.");

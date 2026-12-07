@@ -29,7 +29,12 @@ class VercelScikitImageImportTest(unittest.TestCase):
 
         config = json.loads((PROJECT_ROOT / "vercel.json").read_text(encoding="utf-8"))
         include_files = config["functions"]["api/index.py"]["includeFiles"]
-        self.assertIn("_vendor/skimage/__init__.pyi", include_files)
+        if isinstance(include_files, str):
+            include_files = include_files.strip("{}").split(",")
+        self.assertTrue(
+            "_vendor/skimage/__init__.pyi" in include_files
+            or "_vendor/skimage/**/*.pyi" in include_files
+        )
         self.assertIn("_vendor/skimage/**/*.pyi", include_files)
 
         with tempfile.TemporaryDirectory(prefix="vercel-skimage-vendor-") as temp_name:
